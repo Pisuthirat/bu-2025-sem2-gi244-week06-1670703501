@@ -25,15 +25,21 @@ public class WaveSpawnManagerExam04 : MonoBehaviour
         if (Time.time >= waveEndTime && waveController.IsComplete())
         {
             currentWave++;
+
             if (currentWave >= waveConfigurations.Length)
             {
-                Debug.Log("All waves completed!");
+                if (enableWaveCycling)
+                    {
+                    currentWave = 0;
+                }
+                
             }
             else
             {
-                waveController.StartWave(waveConfigurations[currentWave]);
-                waveEndTime = Time.time + waveConfigurations[currentWave].waveInterval;
+                Debug.Log("All waves completed!");
             }
+            waveController.StartWave(waveConfigurations[currentWave]);
+            waveEndTime = Time.time + waveConfigurations[currentWave].waveInterval;
         }
     }
 }

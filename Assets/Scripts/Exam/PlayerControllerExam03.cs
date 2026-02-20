@@ -9,6 +9,7 @@ public class PlayerControllerExam03 : MonoBehaviour
 
     public bool enableAutoFireMode;
     public float autoFireInterval = 0.1f;
+    public float NextFireTime;
 
     private float horizontalInput;
     private InputAction moveAction;
@@ -37,6 +38,12 @@ public class PlayerControllerExam03 : MonoBehaviour
 
         if (shootAction.triggered)
         {
+            Instantiate(projectilePrefab, transform.position, transform.rotation);
+        }
+
+        if(enableAutoFireMode == true && Time.time >= NextFireTime)
+        {
+            NextFireTime = Time.time + autoFireInterval;
             Instantiate(projectilePrefab, transform.position, transform.rotation);
         }
     }
